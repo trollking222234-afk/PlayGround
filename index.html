@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101513">
+  <title>YOMI NO KUNI — The Harvesting Age</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Yomi no Kuni home"><span class="brand-mark">夜</span><span><b>YOMI NO KUNI</b><small>THE HARVESTING AGE</small></span></a>
+    <div class="top-center"><span class="live-dot"></span><span id="world-clock">YEAR 802 · AUTUMN, DAY 01</span></div>
+    <button class="icon-btn" id="sound-toggle" aria-label="Toggle ambient sound" title="Ambient sound">♫</button>
+  </header>
+  <main id="app">
+    <section class="intro" id="intro-screen">
+      <div class="intro-art"><div class="moon"></div><div class="ridge ridge-back"></div><div class="ridge ridge-front"></div><div class="torii"><i></i><i></i><i></i></div><div class="intro-caption">THE SUN HAS BEEN DEAD FOR 802 YEARS</div></div>
+      <div class="intro-copy">
+        <p class="eyebrow">A HARDCORE FANTASY RPG · ONE LIFE · NO DESTINY</p>
+        <h1>When monsters die,<br><em>the world remembers.</em></h1>
+        <p class="intro-lead">A blade is a promise. A monster is a mine. And the only thing more dangerous than the dark is what people will do to own it.</p>
+        <button class="primary-btn" id="begin-btn">BEGIN YOUR ONE LIFE <span>↗</span></button>
+        <button class="text-btn" id="continue-btn" hidden>CONTINUE YOUR JOURNEY</button>
+        <div class="intro-foot"><span>PERMADEATH WORLD</span><span>✦</span><span>YOUR CHOICES BECOME HISTORY</span></div>
+      </div>
+    </section>
+    <section class="creation hidden" id="creation-screen">
+      <div class="creation-heading"><p class="eyebrow">NO PROPHECY PICKED YOU</p><h2>Make a life worth <em>losing.</em></h2><p>Every origin changes your opening edge. Every discipline grows from what you do.</p></div>
+      <div class="creation-grid">
+        <label class="field">NAME <input id="hero-name" maxlength="18" value="Kestrel" autocomplete="off"></label>
+        <label class="field">KIN <select id="hero-race"><option value="human">Ashborn · Human</option><option value="oni">Oni-blood · Horned</option><option value="kitsune">Kitsune · Foxkin</option><option value="mori">Mori · Verdant folk</option><option value="tidekin">Tidekin · Deepwater</option><option value="hollow">Hollow · Returned</option></select></label>
+        <label class="field">FIRST DISCIPLINE <select id="hero-class"><option value="ronin">Ronin · blade and patience</option><option value="warden">Warden · shield and fieldcraft</option><option value="occultist">Onmyoji · seals and spirit lore</option><option value="hunter">Grave Hunter · traps and trophies</option><option value="brawler">Iron Monk · breath and bare hands</option><option value="gunslinger">Powder Saint · matchlock and nerve</option></select></label>
+      </div>
+      <div class="origin-note" id="origin-note"></div>
+      <button class="primary-btn" id="create-btn">STEP INTO THE VEIL <span>↗</span></button>
+      <button class="text-btn" id="back-btn">← BACK</button>
+    </section>
+    <section class="game hidden" id="game-screen">
+      <aside class="rail">
+        <button class="rail-item active" data-tab="journey"><span>◈</span> JOURNEY</button>
+        <button class="rail-item" data-tab="character"><span>♙</span> CHARACTER</button>
+        <button class="rail-item" data-tab="satchel"><span>▤</span> SATCHEL <i id="bag-count">0</i></button>
+        <button class="rail-item" data-tab="codex"><span>◉</span> CODEX</button>
+        <div class="rail-bottom"><span class="hardcore-mark">☠</span><small>ONE LIFE<br>NO REWIND</small></div>
+      </aside>
+      <div class="main-content">
+        <div class="status-strip">
+          <div class="status-identity"><div class="avatar" id="avatar-icon">影</div><div><strong id="hud-name">Kestrel</strong><small id="hud-origin">ASHBORN RONIN</small></div></div>
+          <div class="meter"><div class="meter-label"><span>VITALITY</span><b id="hp-label">32 / 32</b></div><div class="meter-track"><i id="hp-bar"></i></div></div>
+          <div class="meter edge-meter"><div class="meter-label"><span>EDGE <span class="hint" title="Secret Arts use Edge, earned by keeping the tempo. It is not magic.">?</span></span><b id="edge-label">2 / 4</b></div><div class="meter-track"><i id="edge-bar"></i></div></div>
+          <div class="status-day"><small>VEIL CALENDAR</small><b id="day-label">AUTUMN · 01</b></div>
+        </div>
+        <div class="view" id="view"></div>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="modal-backdrop"><div class="modal" id="modal"></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
