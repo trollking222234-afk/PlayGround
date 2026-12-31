@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090807">
+  <meta name="description" content="Kurogane no Ikai: Zetsumei Rinne — a permadeath open-world action RPG. One life. No respawn. The world remembers every death.">
+  <title>Kurogane no Ikai · 黒鉄の異界・絶命輪廻</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5 20.5 3l-.5 6-9.5 9.5-3-3L17 6"/><path d="m5.5 15.5 3 3M4 20l4-4M2.5 21.5l1.5-1.5"/></symbol>
+      <symbol id="i-breath" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/></symbol>
+      <symbol id="i-secret" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.5 4.5l2 2M17.5 17.5l2 2"/></symbol>
+      <symbol id="i-magic" viewBox="0 0 24 24"><path d="M12 3v5M12 16v5M3 12h5M16 12h5M5.6 5.6l3.2 3.2M15.2 15.2l3.2 3.2M18.4 5.6l-3.2 3.2M8.8 15.2l-3.2 3.2"/><circle cx="12" cy="12" r="2.2"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 8.5A2.5 2.5 0 0 0 7.2 21h9.6a2.5 2.5 0 0 0 2.2-3.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+      <symbol id="i-dodge" viewBox="0 0 24 24"><path d="M3 17c4 1 7-1 10-5l4-5 4 2-3 4-2 5-6 2-7 1Z"/><path d="M5 8h6M3 12h5"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6ZM9 4v14M15 6v14"/></symbol>
+      <symbol id="i-vessel" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5V4.5Z"/><path d="M4 19a2.5 2.5 0 0 1 2.5-2.5H20M8 6h8M8 10h6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><rect x="9.5" y="9.5" width="5" height="5" transform="rotate(45 12 12)"/></symbol>
+      <symbol id="i-core" viewBox="0 0 24 24"><path d="m12 2 7 7-7 13L5 9l7-7Z"/><path d="M5 9h14M12 2v20M9 9l3 13 3-13"/></symbol>
+      <symbol id="i-bone" viewBox="0 0 24 24"><path d="M7 17 17 7M5.5 15.5a2.2 2.2 0 1 0 3 3M15.5 5.5a2.2 2.2 0 1 0 3 3M4.8 18.2a2 2 0 1 0 2.8 2.8M16.4 3.8a2 2 0 1 0 2.8 2.8"/></symbol>
+      <symbol id="i-chitin" viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-4Z"/><path d="M12 2v20M4 9h16M7 5l5 4 5-4M7 14l5-4 5 4"/></symbol>
+      <symbol id="i-blood" viewBox="0 0 24 24"><path d="M12 2.5S5 10 5 15a7 7 0 0 0 14 0c0-5-7-12.5-7-12.5Z"/><path d="M8.5 15.5c.5 2 2 3 3.5 3"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+      <symbol id="i-tendon" viewBox="0 0 24 24"><path d="M4 5c5 2 7 5 8 7s3 5 8 7M4 19c5-2 7-5 8-7s3-5 8-7M9 3l3 5 3-5M9 21l3-5 3 5"/></symbol>
+      <symbol id="i-ore" viewBox="0 0 24 24"><path d="m4 9 5-5h7l4 6-4 10H8L4 9Z"/><path d="m9 4-2 6 5 10 5-10-3-6M7 10h11"/></symbol>
+      <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="5.5" cy="10.5" r="2"/><circle cx="9.5" cy="6.5" r="2"/><circle cx="14.5" cy="6.5" r="2"/><circle cx="18.5" cy="10.5" r="2"/></symbol>
+      <symbol id="i-anvil" viewBox="0 0 24 24"><path d="M3 8h13c0 3-2 5-5 5h-1l3 5h-4l-2-5H3V8ZM8 20h10M16 8l4-3v5l-3 2"/><path d="M6 3l2 3M11 2v3"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v7c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V5l-8-3Z"/><path d="M12 6v11M8 10h8"/></symbol>
+      <symbol id="i-skull" viewBox="0 0 24 24"><path d="M5 11a7 7 0 1 1 14 0c0 2.5-1 4-2.5 5v3h-9v-3C6 15 5 13.5 5 11Z"/><circle cx="9" cy="11" r="1.6"/><circle cx="15" cy="11" r="1.6"/><path d="M10.5 19v-2M13.5 19v-2M12 15v2"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c1 5 6 7 6 13a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 4 3 5 0-4 0-8 0-11Z"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></symbol>
+      <symbol id="i-mount" viewBox="0 0 24 24"><path d="M4 20v-7l4-5 2 3h5l3-4 2 4-2 7-2 5M8 8l-1-4 3 2M10 15h5M7 20h2M15 20h2"/></symbol>
+      <symbol id="i-relic" viewBox="0 0 24 24"><path d="m12 2 3 5 6 2-4 4 1 6-6-2-6 2 1-6-4-4 6-2 3-5Z"/><circle cx="12" cy="11" r="2.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <!-- ============ TITLE ============ -->
+    <section id="titleScreen" class="screen" aria-label="Title screen">
+      <canvas id="titleCanvas" aria-hidden="true"></canvas>
+      <div class="title-shade" aria-hidden="true"></div>
+      <div class="title-vertical-jp" aria-hidden="true">黒鉄の異界・絶命輪廻</div>
+
+      <header class="title-nav">
+        <div class="brand">
+          <span class="brand-mark">黒</span>
+          <span class="brand-text">THE IKAI ARCHIVE<small>World Bible · Vol. IX</small></span>
+        </div>
+        <nav class="title-nav-links">
+          <button class="nav-link" data-action="open-bible">World Bible</button>
+          <button class="nav-link" data-action="open-controls">Controls</button>
+          <button class="sound-btn" data-action="toggle-sound" aria-label="Toggle sound">
+            <svg class="ico"><use href="#i-sound"/></svg>
+          </button>
+        </nav>
+      </header>
+
+      <div class="title-content">
+        <div class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span>A HARDCORE OPEN-WORLD ACTION RPG<span class="eyebrow-line short"></span></div>
+          <h1 class="logo" aria-label="Kurogane no Ikai">
+            <span class="logo-main">KUROGANE</span>
+            <span class="logo-second"><i>NO</i> IKAI</span>
+          </h1>
+          <div class="logo-jp" aria-hidden="true">黒鉄の異界 <em>・</em> <b>絶命輪廻</b></div>
+          <p class="logo-en">Otherworld of Black Iron <span>·</span> The Permadeath Cycle</p>
+          <p class="title-blurb">One life. One seamless, merciless world. When you fall, your body stays where it fell — and the blade at your side passes to whatever killed you.</p>
+
+          <div class="title-actions">
+            <button class="btn-play" data-action="play" aria-label="Play">
+              <span class="play-main">Play</span>
+              <span class="play-sub">Enter the Cycle</span>
+              <span class="play-arrow"><svg class="ico"><use href="#i-arrow"/></svg></span>
+            </button>
+            <button class="btn btn-ghost btn-continue" id="btnContinue" data-action="continue" hidden>
+              <span class="continue-label">Continue Vessel</span>
+              <small id="continueSub">Lv. 1 · Ironbound Ronin</small>
+            </button>
+          </div>
+
+          <div class="title-meta" aria-label="Game features">
+            <span><b>01</b> LIFE</span>
+            <span><b>222</b> LINEAGES</span>
+            <span><b>36</b> BREATHING STYLES</span>
+            <span><b>0</b> RESPAWNS</span>
+          </div>
+        </div>
+
+        <aside class="title-aside">
+          <div class="cycle-card">
+            <div class="cycle-seal">絶命</div>
+            <div class="kicker">THE WORLD REMEMBERS</div>
+            <div class="cycle-line">CYCLE <b id="cycleCount">I</b></div>
+            <div class="cycle-note" id="cycleNote">No remains yet. The soil is patient.</div>
+            <div class="cycle-stats" id="cycleStats"></div>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="title-footer">
+        <div class="foot-item">
+          <span class="foot-no">01</span>
+          <div><b>NO RESPAWN</b><p>Death is final. Your corpse becomes a landmark; your killer may wear your blade.</p></div>
+        </div>
+        <div class="foot-item">
+          <span class="foot-no">02</span>
+          <div><b>TAKE EVERYTHING</b><p>Field-dress what you kill. Cores, bone and blood become steel at a legendary forge.</p></div>
+        </div>
+        <div class="foot-item">
+          <span class="foot-no">03</span>
+          <div><b>NO MARKERS</b><p>No quest arrows. No hand-holding. Walk until the world answers.</p></div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============ CHARACTER CREATION ============ -->
+    <section id="createScreen" class="screen hidden" aria-label="Character creation">
+      <div class="create-bg" aria-hidden="true"></div>
+      <header class="create-top">
+        <button class="back-btn" data-action="back-title"><svg class="ico"><use href="#i-arrow"/></svg> Return</button>
+        <div class="create-brand"><span class="brand-mark small">黒</span> KUROGANE NO IKAI <span class="sep">/</span> <em>VESSEL FORGE</em></div>
+        <div class="create-cycle">CYCLE <b id="createCycle">I</b></div>
+      </header>
+
+      <div class="create-layout">
+        <main class="create-main">
+          <div class="create-heading">
+            <span class="kicker" id="createKicker">THE RITE OF ENTRY · I</span>
+            <h2 id="createStepTitle">Choose your blood.</h2>
+            <p id="createStepDesc">Six lineages endure in the Ikai. Splice a graft and a mutation to forge a lineage that has never existed.</p>
+          </div>
+          <div class="steps" id="createSteps" role="tablist">
+            <button class="step-tab active" data-step="0" role="tab"><span>I</span> Lineage</button>
+            <button class="step-tab" data-step="1" role="tab"><span>II</span> Calling</button>
+            <button class="step-tab" data-step="2" role="tab"><span>III</span> Breath</button>
+          </div>
+          <div id="createStepBody" class="create-body"></div>
+          <div class="create-mobile-nav">
+            <button class="btn btn-ghost" id="btnPrevStepM">Back</button>
+            <button class="btn btn-primary" id="btnNextStepM">Next: Calling →</button>
+          </div>
+        </main>
+
+        <aside class="vessel-preview" aria-label="Vessel preview">
+          <div class="preview-frame">
+            <canvas id="previewCanvas"></canvas>
+            <div class="preview-seal">運命</div>
+            <div class="preview-frame-corner tl"></div><div class="preview-frame-corner tr"></div>
+            <div class="preview-frame-corner bl"></div><div class="preview-frame-corner br"></div>
+            <div class="preview-caption">
+              <span id="previewVesselNo">VESSEL CCXXII</span>
+              <span id="previewType">ONI-BLOODED · IRONBOUND RONIN</span>
+            </div>
+          </div>
+          <div class="preview-id-row">
+            <label for="charName">VESSEL NAME</label>
+            <div class="name-input-wrap">
+              <input id="charName" maxlength="22" autocomplete="off" spellcheck="false" value="Rin Kurosawa">
+              <button class="dice-btn" data-action="random-name" title="Random name" aria-label="Random name">⟳</button>
+            </div>
+          </div>
+          <div class="preview-titles">
+            <h3 id="previewName">Rin Kurosawa</h3>
+            <p id="previewEpithet">The Unreturned</p>
+          </div>
+          <div class="preview-attrs" id="previewAttrs"></div>
+          <div class="preview-kit" id="previewKit"></div>
+        </aside>
+      </div>
+
+      <footer class="create-footer">
+        <div class="create-tip"><span class="tip-mark">!</span><span id="createTip">Every path is lethal. None is wrong. Hover a choice to read its burden.</span></div>
+        <div class="create-nav">
+          <button class="btn btn-ghost" id="btnPrevStep">Back</button>
+          <button class="btn btn-primary" id="btnNextStep">Next: Calling <svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============ GAME ============ -->
+    <section id="gameLayer" class="layer hidden" aria-label="Game">
+      <canvas id="gameCanvas"></canvas>
+      <div class="canvas-vignette" aria-hidden="true"></div>
+      <div class="canvas-grain" aria-hidden="true"></div>
+      <div id="hurtFlash" class="hurt-flash" aria-hidden="true"></div>
+
+      <!-- HUD top-left -->
+      <div class="hud-top-left">
+        <div class="vessel-badge">
+          <div class="badge-crest"><span id="hudGlyph">侍</span><i id="hudLevel">1</i></div>
+          <div class="badge-text">
+            <div class="badge-name-row"><b id="hudName">Rin Kurosawa</b><em id="hudTitle">The Unreturned</em></div>
+            <div class="badge-sub" id="hudSub">IRONBOUND RONIN · ONI-BLOODED</div>
+          </div>
+        </div>
+        <div class="vital-stack">
+          <div class="hp-bar" id="hpBar">
+            <div class="hp-ghost" id="hpGhost"></div>
+            <div class="hp-fill" id="hpFill"></div>
+            <span class="hp-label">LIFE</span>
+            <span class="hp-text" id="hpText">104 / 104</span>
+          </div>
+          <div class="res-row">
+            <div class="res stamina" title="Stamina"><i></i><div class="res-track"><div id="staminaFill"></div></div></div>
+            <div class="res mana" title="Mana"><i></i><div class="res-track"><div id="manaFill"></div></div></div>
+            <div class="res sanity" title="Sanity"><i></i><div class="res-track"><div id="sanityFill"></div></div></div>
+          </div>
+          <div class="lung-row" title="Lung Rhythm — built by striking and moving">
+            <span>LUNG RHYTHM</span>
+            <div class="lung-pips" id="lungPips"><i></i><i></i><i></i><i></i><i></i></div>
+            <small id="lungText">0%</small>
+          </div>
+          <div class="status-row" id="statusRow"></div>
+        </div>
+      </div>
+
+      <!-- HUD top-center -->
+      <div class="hud-top-center">
+        <div class="compass">
+          <span class="compass-dir">N</span><i></i><i></i><i></i><span class="compass-dir">E</span><i></i><i></i><i></i><span class="compass-dir">S</span><i></i><i></i><i></i><span class="compass-dir">W</span>
+          <div class="compass-pin" id="compassPin"></div>
+        </div>
+        <div class="location-line">
+          <span class="loc-jp" id="locJp">灰燼ヶ原</span>
+          <span class="loc-name" id="locName">ASHEN STEPPE</span>
+          <span class="loc-dot">·</span>
+          <span id="locTime">Day I · 15:30</span>
+        </div>
+        <div class="event-banner" id="eventBanner" hidden></div>
+        <div class="boss-bar" id="bossBar" hidden>
+          <div class="boss-head"><span id="bossName">THE WEEPING ABBESS</span><em id="bossSub">WORLD BOSS · LV. 8</em></div>
+          <div class="boss-track"><div class="boss-fill" id="bossFill"></div></div>
+        </div>
+      </div>
+
+      <!-- HUD top-right -->
+      <div class="hud-top-right">
+        <div class="purse" title="Ryo"><svg class="ico"><use href="#i-coin"/></svg><b id="hudCoins">25</b></div>
+        <button class="hud-btn" data-action="open-map" aria-label="Open map"><svg class="ico"><use href="#i-map"/></svg><span>Map</span><kbd>M</kbd></button>
+        <button class="hud-btn" data-action="open-vessel" aria-label="Open vessel sheet"><svg class="ico"><use href="#i-vessel"/></svg><span>Vessel</span><kbd>Tab</kbd></button>
+        <button class="hud-btn icon-only" data-action="open-pause" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+      </div>
+
+      <!-- Boss telegraph / encounter label -->
+
+      <!-- Pet card right -->
+      <div class="pet-card" id="petCard" hidden>
+        <div class="pet-sigil"><svg class="ico"><use href="#i-paw"/></svg></div>
+        <div class="pet-info">
+          <b id="petName">Starlight Fawn</b>
+          <div class="pet-hp"><div id="petHpFill"></div></div>
+          <small id="petSub">Lv. 1 · [G] Starfall Blessing</small>
+        </div>
+      </div>
+
+      <!-- Feed -->
+      <div class="hud-feed" id="hudFeed" aria-live="polite"></div>
+
+      <!-- Action bar -->
+      <div class="hud-actions" id="actionBar"></div>
+
+      <!-- Interact prompt -->
+      <div class="hud-prompt" id="interactPrompt" hidden>
+        <kbd>E</kbd>
+        <div><b id="promptTitle">Harvest the dead</b><span id="promptSub">Ashbound Rōnin</span></div>
+        <div class="prompt-progress"><div id="promptProgress"></div></div>
+      </div>
+
+      <!-- Area title card -->
+      <div class="area-title" id="areaTitle" hidden>
+        <span class="area-kicker">THE IKAI OPENS</span>
+        <h2 id="areaTitleJp">灰燼ヶ原</h2>
+        <div class="area-name" id="areaTitleName">ASHEN STEPPE</div>
+        <p id="areaTitleSub">The wind tastes of iron.</p>
+      </div>
+
+      <!-- Controls hint -->
+      <div class="controls-hint" id="controlsHint">
+        <div class="hint-head"><span>THE RULES OF SURVIVAL</span><button data-action="dismiss-hint" aria-label="Dismiss hints">×</button></div>
+        <div class="hint-grid">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+          <span><kbd>LMB</kbd> Strike</span>
+          <span><kbd>RMB</kbd> Breathing Art</span>
+          <span><kbd>Space</kbd> Dodge</span>
+          <span><kbd>Q</kbd> Secret Art</span>
+          <span><kbd>F</kbd> Magic</span>
+          <span><kbd>R</kbd> Flask</span>
+          <span><kbd>E</kbd> Interact / Harvest</span>
+        </div>
+        <p>No quest markers. No respawns. Follow smoke, lanterns and whispers.</p>
+      </div>
+
+      <!-- Floating prompt hints / world label handled in canvas -->
+
+      <!-- Touch controls -->
+      <div id="touchControls" class="touch-controls" hidden>
+        <div class="joy-zone" id="joyZone"><div class="joy-base"><div class="joy-knob" id="joyKnob"></div></div></div>
+        <div class="touch-grid">
+          <button class="tbtn small" data-action="touch-secret" aria-label="Secret Art">秘</button>
+          <button class="tbtn small" data-action="touch-magic" aria-label="Magic">魔</button>
+          <button class="tbtn small" data-action="touch-flask" aria-label="Flask">薬</button>
+          <button class="tbtn small" data-action="touch-breath" aria-label="Breathing Art">呼</button>
+          <button class="tbtn mid" data-action="touch-dodge" aria-label="Dodge">疾</button>
+          <button class="tbtn big" data-action="touch-attack" aria-label="Strike">斬</button>
+          <button class="tbtn mid" data-action="touch-interact" aria-label="Interact" id="touchInteract">拾</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEATH ============ -->
+    <section id="deathScreen" class="screen hidden" aria-label="Death screen">
+      <div class="death-kanji" aria-hidden="true">絶命</div>
+      <div class="death-fog" aria-hidden="true"></div>
+      <div class="death-content">
+        <div class="death-kicker"><span></span>THE CYCLE CLAIMS ALL<span></span></div>
+        <h1>YOU DIED</h1>
+        <div class="death-jp">絶命</div>
+        <p class="death-cause" id="deathCause">Slain by an Ashbound Rōnin in the Ashen Steppe.</p>
+
+        <div class="death-grid">
+          <div class="death-panel">
+            <h4>THE FALLEN VESSEL</h4>
+            <div class="death-name" id="deathName">Rin Kurosawa</div>
+            <div class="death-sub" id="deathSub">Lv. 1 Ironbound Ronin · Oni-Blooded</div>
+            <div class="death-stats" id="deathStats"></div>
+          </div>
+          <div class="death-panel dark">
+            <h4>WHAT THE WORLD KEEPS</h4>
+            <div id="deathWorld"></div>
+          </div>
+        </div>
+
+        <div class="death-quote" id="deathQuote">“The blade remembers the hand that failed it.”</div>
+        <div class="death-actions">
+          <button class="btn btn-primary btn-wide" data-action="begin-anew">Begin Anew <small>Forge the next vessel</small></button>
+          <button class="btn btn-ghost" data-action="death-title">Return to Title</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="modalRoot"></div>
+    <div id="toastRoot" aria-live="polite"></div>
+    <div id="fatalFlash" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
